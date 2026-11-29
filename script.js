@@ -38,7 +38,7 @@
   })();
 })();
 
-/* Gallery touches: tilt, light, cursor, parallax, project previews, walk mode */
+/* Gallery touches: tilt, light, cursor, parallax, project previews */
 (function(){
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Add screenshot URLs here (or upload them and paste the links) to replace the placeholder previews */
@@ -57,8 +57,8 @@
         mt.style.setProperty('--gx',x*100+'%');mt.style.setProperty('--gy',y*100+'%');p.style.setProperty('--lx',x*100+'%');});
       p.addEventListener('pointerleave',function(){f.style.setProperty('--rx','0deg');f.style.setProperty('--ry','0deg');});
     });
-    var hero=document.querySelector('.hero');
-    addEventListener('pointermove',function(e){hero.style.setProperty('--px',(50+(e.clientX/innerWidth-.5)*30)+'%');hero.style.setProperty('--py',(e.clientY/innerHeight*35)+'%');});
+    var spot=document.getElementById('spot');
+    addEventListener('pointermove',function(e){spot.style.setProperty('--sx',e.clientX+'px');spot.style.setProperty('--sy',e.clientY+'px');});
     var cur=document.getElementById('cur'),ring=document.getElementById('ring'),tx=0,ty=0,rx=0,ry=0,seen=false;
     document.documentElement.classList.add('has-cur');
     addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;cur.style.transform='translate('+tx+'px,'+ty+'px)';
@@ -66,11 +66,4 @@
       ring.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.frame,input')));});
     (function l(){rx+=(tx-rx)*.18;ry+=(ty-ry)*.18;ring.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(l);})();
   }
-  var wall=document.querySelector('.wall'),wb=document.getElementById('walkbtn');
-  wb.addEventListener('click',function(){var on=wall.classList.toggle('walk');wb.setAttribute('aria-pressed',on);wb.textContent=on?'Back to the wall':'Walk the hall';wall.scrollLeft=0;});
-  wall.addEventListener('wheel',function(e){
-    if(!wall.classList.contains('walk')||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
-    var max=wall.scrollWidth-wall.clientWidth;
-    if((e.deltaY>0&&wall.scrollLeft<max-1)||(e.deltaY<0&&wall.scrollLeft>1)){wall.scrollLeft+=e.deltaY;e.preventDefault();}
-  },{passive:false});
 })();
