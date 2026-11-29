@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glenn Varshan · Data science and AI</title>
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<div id="intro" role="presentation" aria-label="Intro animation">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="stage">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="100" height="100" pathLength="1"/>
+      <rect class="inner" x="2" y="3" width="96" height="94" pathLength="1"/>
+    </svg>
+    <h1 class="name" aria-label="Glenn">
+      <span style="--i:0">G</span><span style="--i:1">l</span><span style="--i:2">e</span><span style="--i:3">n</span><span style="--i:4">n</span>
+    </h1>
+    <div class="plaque">Glenn Varshan, data science and AI</div>
+  </div>
+  <button class="skip" type="button" id="skip">Skip intro</button>
+</div>
+
+<div class="grain" aria-hidden="true"></div><div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
+<nav class="top" aria-label="Sections">
+  <a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a>
+</nav>
+
+<header class="hero">
+  <h1>Glenn <em>Varshan</em></h1>
+  <p>Data science graduate building language, vision and agent systems that read what people write and see what they share.</p>
+  <a class="cue" href="#about">Step inside</a>
+</header>
+
+<section id="about" class="about">
+  <h2>About</h2>
+  <p>I studied data science and spend most of my time on deep learning, natural language processing, computer vision and large language models.</p>
+  <p>Lately that means retrieval pipelines that answer from your own documents, and small teams of agents that split a task between them.</p>
+  <p class="small">I like projects where the model is only half the work and the rest is making it usable.</p>
+  <div class="shelf" aria-label="Skills">
+    <span>Python</span><span>Deep learning</span><span>NLP</span><span>Computer vision</span><span>LLMs</span><span>RAG</span><span>Multi-agent systems</span><span>Flask</span><span>Vue</span>
+  </div>
+</section>
+
+<section id="work" class="hall">
+  <div class="in">
+    <h2>Selected work</h2>
+    <p class="lede">Four projects from my GitHub, hung in the order I would show them to you in person.</p>
+    <button class="walkbtn" id="walkbtn" type="button" aria-pressed="false">Walk the hall</button>
+    <div class="wall">
+
+      <article class="piece wide">
+        <a class="frame" href="https://github.com/Glenn-Varshan/rag-app">
+          <div class="matte">
+            <div><h3>Ask your documents</h3>
+            <p>A retrieval-augmented app that ingests text documents and answers questions from what they actually say.</p></div>
+            <div class="stack">Python · RAG</div>
+          </div>
+        </a>
+        <div class="card-title"><span>rag-app</span><a href="https://github.com/Glenn-Varshan/rag-app">View on GitHub</a></div>
+      </article>
+
+      <article class="piece narrow">
+        <a class="frame ebony" href="https://github.com/Glenn-Varshan/ai-agents">
+          <div class="matte">
+            <div><h3>Agents, simply set up</h3>
+            <p>A minimal starting point for building AI agents without the framework weight.</p></div>
+            <div class="stack">Python · Agents</div>
+          </div>
+        </a>
+        <div class="card-title"><span>ai-agents</span><a href="https://github.com/Glenn-Varshan/ai-agents">View on GitHub</a></div>
+      </article>
+
+      <article class="piece narrow">
+        <a class="frame ebony" href="https://github.com/Glenn-Varshan/Multimodal-Misinformation-Detector-Agent">
+          <div class="matte">
+            <div><h3>Text and image, checked together</h3>
+            <p>Combines NLP and computer vision to flag misinformation across both words and pictures. Forked from gnikhilchand’s original.</p></div>
+            <div class="stack">Jupyter · NLP · Vision</div>
+          </div>
+        </a>
+        <div class="card-title"><span>Multimodal misinformation detector</span><a href="https://github.com/Glenn-Varshan/Multimodal-Misinformation-Detector-Agent">View on GitHub</a></div>
+      </article>
+
+      <article class="piece wide">
+        <a class="frame" href="https://github.com/Glenn-Varshan/grocery_store">
+          <div class="matte">
+            <div><h3>A grocery store, full stack</h3>
+            <p>A Vue front end on a Flask backend: browse, cart and manage a store’s catalogue.</p></div>
+            <div class="stack">Vue · Flask</div>
+          </div>
+        </a>
+        <div class="card-title"><span>grocery_store</span><a href="https://github.com/Glenn-Varshan/grocery_store">View on GitHub</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let’s talk</h2>
+  <p>Open to internships, research collaborations and junior data science or ML roles.</p>
+  <div class="links">
+    <a class="btn" href="https://github.com/Glenn-Varshan">GitHub</a>
+    <a class="btn" href="mailto:your-email@example.com">Email</a>
+    <a class="btn" href="https://www.linkedin.com/in/your-handle">LinkedIn</a>
+  </div>
+</section>
+
+<footer>© Glenn Varshan</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
