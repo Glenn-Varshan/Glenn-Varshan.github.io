@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glenn Varshan · Data science and AI</title>
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top" class="crt">
 <header>
@@ -15,12 +15,12 @@
     </svg>
   </a>
   <nav><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
-  <button aria-pressed="true" aria-label="CRT effects">CRT <span>ON</span></button>
+  <button hidden aria-pressed="true" aria-label="CRT effects">CRT <span>ON</span></button>
 </header>
 <main>
 <div class="hero">
+  <canvas aria-hidden="true"></canvas>
   <div class="sky" aria-hidden="true">
-    <canvas></canvas>
     <img src="saturn.png" alt="">
   </div>
   <div class="identity">
@@ -29,7 +29,7 @@
     <p>I build machine learning systems for language, vision, and intelligent agents.</p>
     <a class="action" href="#work">View work <b>↓</b></a>
   </div>
-  <div class="status"><a href="#contact">Open to opportunities</a><span>Saturn &nbsp; / &nbsp; 06</span></div>
+  <div class="status"><a href="#contact">Available for freelance work</a></div>
 </div>
 <section id="about" class="about">
   <h2>About</h2>
@@ -41,58 +41,39 @@
   </div>
 </section>
 
-<section id="work" class="hall">
-  <div class="in">
-    <h2>Selected work</h2>
-    <div class="wall">
-
-      <article class="piece wide">
-        <a class="frame" href="https://github.com/Glenn-Varshan/rag-app">
-          <div class="matte">
-            <div><h3>Ask your documents</h3>
-            <p>A retrieval-augmented app that ingests text documents and answers questions from what they actually say.</p></div>
-            <div class="stack">Python · RAG</div>
-          </div>
-        </a>
-      </article>
-
-      <article class="piece narrow">
-        <a class="frame ebony" href="https://github.com/Glenn-Varshan/ai-agents">
-          <div class="matte">
-            <div><h3>Agents, simply set up</h3>
-            <p>A minimal starting point for building AI agents without the framework weight.</p></div>
-            <div class="stack">Python · Agents</div>
-          </div>
-        </a>
-      </article>
-
-      <article class="piece narrow">
-        <a class="frame ebony" href="https://github.com/Glenn-Varshan/Multimodal-Misinformation-Detector-Agent">
-          <div class="matte">
-            <div><h3>Text and image, checked together</h3>
-            <p>Combines NLP and computer vision to flag misinformation across both words and pictures.</p></div>
-            <div class="stack">Jupyter · NLP · Vision</div>
-          </div>
-        </a>
-      </article>
-
-      <article class="piece wide">
-        <a class="frame" href="https://github.com/Glenn-Varshan/grocery_store">
-          <div class="matte">
-            <div><h3>A grocery store, full stack</h3>
-            <p>A Vue front end on a Flask backend: browse, cart and manage a store’s catalogue.</p></div>
-            <div class="stack">Vue · Flask</div>
-          </div>
-        </a>
-      </article>
-
-    </div>
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="projects">
+    <a href="https://github.com/Glenn-Varshan/rag-app">
+      <span class="stack">Python · RAG</span>
+      <h3>Ask your documents</h3>
+      <p>A retrieval-augmented app that ingests text documents and answers questions from what they actually say.</p>
+      <span class="source">View on GitHub ↗</span>
+    </a>
+    <a href="https://github.com/Glenn-Varshan/ai-agents">
+      <span class="stack">Python · Agents</span>
+      <h3>Agents, simply set up</h3>
+      <p>A minimal starting point for building AI agents without the framework weight.</p>
+      <span class="source">View on GitHub ↗</span>
+    </a>
+    <a href="https://github.com/Glenn-Varshan/Multimodal-Misinformation-Detector-Agent">
+      <span class="stack">Jupyter · NLP · Vision</span>
+      <h3>Text and image, checked together</h3>
+      <p>Combines NLP and computer vision to flag misinformation across both words and pictures.</p>
+      <span class="source">View on GitHub ↗</span>
+    </a>
+    <a href="https://github.com/Glenn-Varshan/grocery_store">
+      <span class="stack">Vue · Flask</span>
+      <h3>A grocery store, full stack</h3>
+      <p>A Vue front end on a Flask backend: browse, cart and manage a store’s catalogue.</p>
+      <span class="source">View on GitHub ↗</span>
+    </a>
   </div>
 </section>
 
 <section id="contact" class="contact">
   <h2>Let’s talk</h2>
-  <p>Open to internships, research collaborations and junior data science or ML roles.</p>
+  <p>I’m available for freelance data science and AI projects. Email me about what you’re building.</p>
   <div class="links">
     <a class="btn" href="https://github.com/Glenn-Varshan">GitHub</a>
     <a class="btn" href="mailto:gvarshan10@gmail.com">Email</a>
@@ -102,6 +83,6 @@
 </main>
 <footer>© Glenn Varshan <a href="#top">Back to top ↑</a></footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

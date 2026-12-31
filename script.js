@@ -1,4 +1,5 @@
 const button = document.querySelector('button');
+button.hidden = false;
 button.addEventListener('click', () => {
   const enabled = document.body.classList.toggle('crt');
   button.setAttribute('aria-pressed', String(enabled));
