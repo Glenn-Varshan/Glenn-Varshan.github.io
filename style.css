@@ -36,7 +36,7 @@ a { text-decoration:none; color:inherit }
   left:min(74%, 50% + 410px);
   top:48%;
   transform:translate(-50%,-50%);
-  image-rendering:pixelated;
+
 }
 .crt .sky img { filter:drop-shadow(0 0 7px #ff500033) }
 .crt::after {
@@ -87,7 +87,7 @@ footer { padding-block:36px }
   button { font-size:10px; padding:8px 6px }
   .hero { flex-direction:column; justify-content:center; align-items:stretch; padding-block:0 82px; min-height:calc(100svh - 68px) }
   .sky { position:relative; height:56vw; margin-bottom:24px }
-  .sky img { width:134vw; left:58%; top:50% }
+  .sky img { image-rendering:pixelated; width:134vw; left:58%; top:50% }
   h1 { font-size:min(20vw,112px) }
   .identity p { max-width:395px; font-size:16px }
   .status { left:5vw; right:5vw; font-size:10px; bottom:24px }
@@ -99,6 +99,14 @@ footer { padding-block:36px }
 }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
+}
+@media (min-width:761px) {
+  .crt::after {
+    background:repeating-linear-gradient(transparent 0 3px, #00000010 3px 4px),
+               radial-gradient(ellipse,transparent 60%,#0004);
+  }
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
   .crt .sky img { animation:signal 9s infinite steps(1) }
 }
 @keyframes signal {
