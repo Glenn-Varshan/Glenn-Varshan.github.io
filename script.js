@@ -6,42 +6,6 @@ const stars = Array.from({ length: 550 }, () => ({
   intensity: Math.random()
 }));
 
-// The third coordinate marks the brightest stars in Glenn's initials.
-const initials = [
-  [[45, 11], [30, 4, true], [12, 10], [4, 29], [14, 47], [33, 50], [46, 39, true], [45, 29], [29, 30]],
-  [[59, 6], [68, 27], [81, 51, true], [95, 20], [104, 3, true]]
-];
-
-function drawConstellation() {
-  const mobile = canvas.width <= 760;
-  const scale = mobile ? canvas.width / 500 : Math.min(canvas.width / 1100, 1.5);
-  context.save();
-  context.translate(canvas.width * (mobile ? .065 : .81),
-                    mobile ? canvas.width * .06 : canvas.height * .81);
-  context.rotate(-.16);
-  context.scale(scale, scale);
-  context.globalAlpha = 1;
-  context.strokeStyle = 'rgba(255, 187, 127, .65)';
-  context.lineWidth = 1 / scale;
-  for (const letter of initials) {
-    context.beginPath();
-    for (const [x, y] of letter) context.lineTo(x, y);
-    context.stroke();
-  }
-  context.shadowColor = '#ff863c';
-  context.shadowBlur = 6;
-  for (const [x, y, bright] of initials.flat()) {
-    context.beginPath();
-    context.arc(x, y, bright ? 2.4 : 1.65, 0, Math.PI * 2);
-    context.fill();
-    if (bright) {
-      context.fillRect(x - 5, y - .5, 10, 1);
-      context.fillRect(x - .5, y - 6, 1, 12);
-    }
-  }
-  context.restore();
-}
-
 function drawStars() {
   canvas.width = canvas.clientWidth;
   canvas.height = canvas.clientHeight;
@@ -58,7 +22,6 @@ function drawStars() {
       context.fillRect(x, y - 4, 1, 10);
     }
   }
-  drawConstellation();
 }
 new ResizeObserver(drawStars).observe(canvas);
 
