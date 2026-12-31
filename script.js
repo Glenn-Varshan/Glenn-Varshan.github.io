@@ -1,11 +1,3 @@
-const button = document.querySelector('button');
-button.hidden = false;
-button.addEventListener('click', () => {
-  const enabled = document.body.classList.toggle('crt');
-  button.setAttribute('aria-pressed', String(enabled));
-  button.querySelector('span').textContent = enabled ? 'ON' : 'OFF';
-});
-
 const canvas = document.querySelector('canvas');
 const context = canvas.getContext('2d');
 const stars = Array.from({ length: 550 }, () => ({
@@ -32,3 +24,27 @@ function drawStars() {
   }
 }
 new ResizeObserver(drawStars).observe(canvas);
+
+const links = document.querySelectorAll('nav a');
+const sections = document.querySelectorAll('main section');
+
+function updateNavigation() {
+  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  let current = '#top';
+  for (const section of sections) {
+    if (atBottom || section.getBoundingClientRect().top <= window.innerHeight * 0.3) {
+      current = '#' + section.id;
+    }
+  }
+  for (const link of links) {
+    if (link.hash === current) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+}
+
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+updateNavigation();
