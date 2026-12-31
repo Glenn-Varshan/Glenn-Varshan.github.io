@@ -48,3 +48,27 @@ function updateNavigation() {
 window.addEventListener('scroll', updateNavigation, { passive: true });
 window.addEventListener('resize', updateNavigation);
 updateNavigation();
+
+const email = document.querySelector('.email a');
+const copyButton = document.querySelector('.email button');
+const copyStatus = document.querySelector('.email [role="status"]');
+let feedbackTimer;
+
+copyButton.hidden = false;
+copyButton.addEventListener('click', async () => {
+  clearTimeout(feedbackTimer);
+  try {
+    await navigator.clipboard.writeText(email.textContent);
+    copyStatus.textContent = 'Email copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = 'Address selected. Use Copy on your device.';
+  }
+  feedbackTimer = setTimeout(() => {
+    copyStatus.textContent = '';
+  }, 5000);
+});

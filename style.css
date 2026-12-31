@@ -137,3 +137,17 @@ footer { padding-block:36px }
   94.3% { transform:translate(-49.7%,-50%) skewX(-1deg) }
   94.6% { transform:translate(-50.2%,-50%) skewX(.5deg) }
 }
+
+.email { display:flex; flex-wrap:wrap; gap:14px; align-items:center }
+.email a { font-size:clamp(20px,3vw,36px); letter-spacing:-.04em; user-select:all }
+.email button {
+  background:var(--orange);
+  color:#090909;
+  border:0;
+  padding:14px 18px;
+  font:var(--mono);
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.email button:hover { background:#fff }
+.email span { font-size:15px }
